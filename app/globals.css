@@ -32,7 +32,11 @@ body {
    from a small, fixed set of light utilities, and remapping those here keeps
    every portal component (booking widget and share sheet included) dark
    without touching the rest of the site. Add a line when the portal starts
-   using a new colour utility. */
+   using a new colour utility.
+
+   12-04: a ☀ / ☾ in the header (components/PortalTheme.tsx) lets each
+   client pick light on their device — light is `.portal-dark` taken off the
+   wrapper (always `.portal`), so it needs no rules of its own. */
 .portal-dark { background-color: #1a1b1a; color: #f2efee; color-scheme: dark; }
 .portal-dark .bg-white { background-color: #2e2f2e; }
 .portal-dark .bg-white\/90 { background-color: rgba(46, 47, 46, 0.9); }
@@ -104,18 +108,20 @@ body[data-bg] { background: transparent; }
 body[data-bg] .portal-dark { background: transparent; }
 body[data-bg]::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--pbg) center / cover no-repeat; }
 @media (min-aspect-ratio: 4/5) { body[data-bg]::before { background: var(--pbg-wide) center / cover no-repeat; } }
-body[data-bg] .portal-dark .portal-onbg { background: rgba(26, 27, 26, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 1rem; padding: .4rem .8rem; width: fit-content; }
-body[data-bg] .portal-dark .portal-onbg.flex { width: auto; }
-body[data-bg] .portal-dark p.portal-onbg { margin-left: auto; margin-right: auto; }
+/* Light mode (12-04): a cream pill instead of a charcoal one. */
+body[data-bg] .portal .portal-onbg { background: rgba(247, 243, 238, .78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 1rem; padding: .4rem .8rem; width: fit-content; }
+body[data-bg] .portal-dark .portal-onbg { background: rgba(26, 27, 26, .62); }
+body[data-bg] .portal .portal-onbg.flex { width: auto; }
+body[data-bg] .portal p.portal-onbg { margin-left: auto; margin-right: auto; }
 /* 1–2: a stripe along the card's top edge, a soft glow in one corner. */
-body[data-bg] .portal-dark .portal-card { position: relative; overflow: hidden; }
-body[data-bg] .portal-dark .portal-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--accent), transparent 85%); pointer-events: none; }
-body[data-bg] .portal-dark .portal-card::after { content: ''; position: absolute; top: -40px; right: -40px; width: 140px; height: 140px; background: radial-gradient(circle, var(--accent), transparent 70%); opacity: .16; pointer-events: none; }
+body[data-bg] .portal .portal-card { position: relative; overflow: hidden; }
+body[data-bg] .portal .portal-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--accent), transparent 85%); pointer-events: none; }
+body[data-bg] .portal .portal-card::after { content: ''; position: absolute; top: -40px; right: -40px; width: 140px; height: 140px; background: radial-gradient(circle, var(--accent), transparent 70%); opacity: .16; pointer-events: none; }
 /* 3: a short line under the heading. */
-body[data-bg] .portal-dark .portal-card summary h2::after { content: ''; display: block; width: 2.5rem; height: 2px; margin-top: .35rem; border-radius: 2px; background: var(--accent); }
+body[data-bg] .portal .portal-card summary h2::after { content: ''; display: block; width: 2.5rem; height: 2px; margin-top: .35rem; border-radius: 2px; background: var(--accent); }
 /* 4–5: the count badge and the open/close arrow. */
-body[data-bg] .portal-dark .portal-card summary .rounded-full:not(.bg-brand-600) { border-color: var(--accent); color: var(--accent); }
-body[data-bg] .portal-dark .portal-card summary svg { color: var(--accent); }
+body[data-bg] .portal .portal-card summary .rounded-full:not(.bg-brand-600) { border-color: var(--accent); color: var(--accent); }
+body[data-bg] .portal .portal-card summary svg { color: var(--accent); }
 
 /* A site page shown inside the client portal's viewer (10-17, app/my/SiteViewer
    + the script in app/layout.tsx): the site's own header, footer and "Already a

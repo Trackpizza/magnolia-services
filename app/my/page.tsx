@@ -23,6 +23,7 @@ import type { Metadata, Viewport } from 'next'
 import PortalClient from './PortalClient'
 import { SiteViewerProvider } from './SiteViewer'
 import { getLinks } from '@/lib/links'
+import PortalThemeToggle, { PortalThemeScript } from '@/components/PortalTheme'
 
 export async function generateMetadata({
   searchParams,
@@ -57,7 +58,9 @@ export default async function PortalPage({
 }) {
   const { t } = await searchParams
   return (
-    <div className="portal-dark min-h-screen">
+    <div className="portal portal-dark min-h-screen" suppressHydrationWarning>
+      {/* Light / dark, picked on this device (12-04, components/PortalTheme.tsx). */}
+      <PortalThemeScript />
       {/* 20% larger everywhere on the patient's page (2026-10-01, Eric —
           many patients are seniors). Tailwind sizes are rem, so this scales
           text, spacing and the photo viewer together. Rendered with the page,
@@ -68,9 +71,10 @@ export default async function PortalPage({
           once every client could pick their own size. */}
       <style>{'html{font-size:calc(120% * var(--ts, 1))}'}</style>
       <header className="bg-plum-900">
-        <div className="max-w-6xl mx-auto px-6 py-4">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center">
           {/* Not a link (10-17, Eric): nothing on the portal leads out of it. */}
           <img src="/wordmark-white.webp" alt="Magnolia Skin Center" width={380} height={141} fetchPriority="high" className="h-9 w-auto" />
+          <PortalThemeToggle />
         </div>
       </header>
       <main className="max-w-xl mx-auto px-6 py-10 sm:py-14">

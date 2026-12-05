@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import PaidReturn from './PaidReturn'
+import { PortalThemeScript } from '@/components/PortalTheme'
 
 /**
  * Where Stripe Checkout sends a client back to (records lib/packagePay.ts,
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
 
 export default function PaidPage() {
   return (
-    <div className="portal-dark min-h-screen">
+    <div className="portal portal-dark min-h-screen" suppressHydrationWarning>
+      <PortalThemeScript />
       <PaidReturn />
     </div>
   )

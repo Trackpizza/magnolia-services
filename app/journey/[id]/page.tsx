@@ -17,6 +17,7 @@ import Link from 'next/link'
 import { getLinks } from '@/lib/links'
 import JourneyView from './JourneyView'
 import PolicyFooter from '@/components/PolicyFooter'
+import PortalThemeToggle, { PortalThemeScript } from '@/components/PortalTheme'
 
 export const revalidate = 60
 
@@ -31,13 +32,15 @@ export default async function JourneyPage({ params }: { params: Promise<{ id: st
   const { id } = await params
   const links = await getLinks()
   return (
-    <div className="portal-dark min-h-screen">
+    <div className="portal portal-dark min-h-screen" suppressHydrationWarning>
+      <PortalThemeScript />
       <header className="bg-plum-900">
-        <div className="max-w-6xl mx-auto px-6 py-4">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center">
           <Link href="/">
             {/* eslint-disable-next-line @next/next/no-img-element -- same wordmark as /my */}
             <img src="/wordmark-white.webp" alt="Magnolia Skin Center" width={380} height={141} className="h-9 w-auto" />
           </Link>
+          <PortalThemeToggle />
         </div>
       </header>
       <main className="max-w-xl mx-auto px-6 py-10 sm:py-14">
