@@ -11,6 +11,22 @@ after-care guides, and book a complimentary video consultation.
 
 ---
 
+## 2026-12-04 — `/links` (Instagram link in bio) + portal light/dark
+
+- **`/links`** — public, indexable, in the sitemap. Plum header + cream page, big phone-first
+  buttons. Edited in **/admin → Link in bio** (top section): ↑/↓ to reorder, ✕ to remove,
+  "+ 💬 Text us" / "+ 📞 Call us" build `sms:` / `tel:` from the Main footer phone. Stored as
+  `serviceLinks/config.bioLinks`; until the first save it shows `DEFAULT_BIO_LINKS`
+  (`lib/types.ts`). Only `https://`, `/path`, `sms:`, `tel:`, `mailto:` are shown
+  (`isSafeBioUrl`). A save revalidates `/links`. Commit `f0f7e73`.
+- **Patient portal light/dark** — ☀/☾ in the header of `/my` and `/journey`
+  (`components/PortalTheme.tsx`): dark by default, picked per device (localStorage
+  `msc_portal_theme`), applied before paint. Light = `.portal-dark` removed from the wrapper
+  (always `.portal`). Commit `88abfd3`. (Its first rollout failed on a Google Fonts fetch in
+  the builder; a forced re-rollout went through.)
+
+---
+
 ## 2026-11-19 — `/packages` is the REAL page now (the hard-coded prices are gone)
 - **What:** `app/packages/page.tsx` reads records **`/api/public/packages`** (ISR, every 60 s):
   every package that is **Offered** + ticked **🌐 Show on the website** in records → Packages,
