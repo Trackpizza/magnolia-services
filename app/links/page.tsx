@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getLinks } from '@/lib/links'
+import ShareVipPass from '@/components/ShareVipPass'
 
 /**
  * /links — the Instagram "link in bio" (12-04, Eric). One phone-first page of
@@ -56,6 +57,20 @@ export default async function LinksPage() {
             )
           })}
         </ul>
+
+        {/* Share this page (12-04, Eric) — the stylist pages' Text / WhatsApp /
+            Email / Copy link sheet. Always the clean address, never whatever
+            tracking Instagram added to the one they opened. */}
+        <div className="mt-8">
+          <ShareVipPass
+            salonName="Magnolia Skin Center"
+            title="Magnolia Skin Center"
+            message="Magnolia Skin Center in Burbank — book, text, or see their treatments:"
+            buttonLabel="Share with friends & family"
+            lead="Send this page:"
+            url="https://services.magnoliaskincenter.com/links"
+          />
+        </div>
 
         {links.mainFooter.address && (
           <p className="mt-10 text-center text-sm text-gray-500">{links.mainFooter.address}</p>

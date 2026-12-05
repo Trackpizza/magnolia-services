@@ -8,6 +8,12 @@ interface ShareVipPassProps {
   /** Pre-written message body. The page URL is appended to it. */
   message: string
   title: string
+  /** The button text (default: the VIP pass wording). /links uses its own (12-04). */
+  buttonLabel?: string
+  /** The line above the options (default: "Send the <salon> & Magnolia Skin Center pass:"). */
+  lead?: string
+  /** The address shared (default: this page's own address). */
+  url?: string
 }
 
 const ShareIcon = ({ className }: { className: string }) => (
@@ -49,13 +55,13 @@ const LinkIcon = ({ className }: { className: string }) => (
  * extra tap: the native sheet lets you pick a contact inside it, whereas these
  * open the app with the message prefilled and you choose the recipient there.
  */
-export default function ShareVipPass({ salonName, message, title }: ShareVipPassProps) {
+export default function ShareVipPass({ salonName, message, title, buttonLabel, lead, url }: ShareVipPassProps) {
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
 
   // Read at click time, not render time: this is a client component but the page
   // is prerendered, so window doesn't exist during the server pass.
-  const pageUrl = () => (typeof window === 'undefined' ? '' : window.location.href)
+  const pageUrl = () => url ?? (typeof window === 'undefined' ? '' : window.location.href)
   const fullMessage = () => `${message} ${pageUrl()}`
 
   async function handleCopy() {
@@ -96,13 +102,13 @@ export default function ShareVipPass({ salonName, message, title }: ShareVipPass
         className="w-full inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white text-base font-semibold px-8 py-4 rounded-xl transition-all"
       >
         <ShareIcon className="w-5 h-5 shrink-0" />
-        Share this pass with friends &amp; family
+        {buttonLabel ?? 'Share this pass with friends & family'}
       </button>
 
       {open && (
         <div className="mt-3 rounded-xl border border-gray-200 bg-white p-4">
           <p className="text-sm text-gray-600 mb-3">
-            Send the {salonName} &amp; Magnolia Skin Center pass:
+            {lead ?? `Send the ${salonName} & Magnolia Skin Center pass:`}
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {targets().map(({ label, href, Icon }) => (
