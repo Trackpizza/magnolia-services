@@ -50,11 +50,13 @@ export interface ServiceLinks {
 
 /**
  * /links before anything is saved (12-04): a starting list for the clinic to
- * reorder in /admin. sms: and tel: open Messages / the phone dialer.
+ * reorder in /admin. sms: and tel: open Messages / the phone dialer. The
+ * video call is the site's own Video Call Booking URL (Main footer) — never a
+ * fixed address here (the old /zoom one is a 404).
  */
-export const DEFAULT_BIO_LINKS: FooterLink[] = [
+export const defaultBioLinks = (videoCallUrl: string): FooterLink[] => [
   { label: 'Book an appointment', url: '/booking' },
-  { label: 'Book a free video call', url: 'https://www.magnoliaskincenter.com/zoom' },
+  { label: 'Book a free video call', url: videoCallUrl },
   { label: 'Our services', url: '/' },
   { label: 'AI photo consult', url: '/photo-consult' },
   { label: 'Text us', url: 'sms:+17473058973' },
@@ -75,12 +77,12 @@ export const DEFAULT_LINKS: ServiceLinks = {
     address: '3508½ W Magnolia Blvd, Burbank, CA 91505',
     phone: '(747) 305-8973',
     email: '',
-    bookingUrl: 'https://www.magnoliaskincenter.com/zoom',
+    bookingUrl: 'https://calendar.app.google/z76kgHdK9DjC6a3T6',  // 12-04: the live one (the old /zoom is a 404)
     websiteUrl: 'https://www.magnoliaskincenter.com',
     customLinks: [],
   },
   serviceFooter: {
-    bookingUrl: 'https://www.magnoliaskincenter.com/zoom',
+    bookingUrl: 'https://calendar.app.google/z76kgHdK9DjC6a3T6',  // 12-04: the live one (the old /zoom is a 404)
     phone: '(747) 305-8973',
     customLinks: [],
   },

@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import type { ServiceLinks, DayKey, DayHours } from '@/lib/types'
-import { DEFAULT_LINKS, DAY_KEYS, DEFAULT_HOURS, DEFAULT_BIO_LINKS } from '@/lib/types'
+import { DEFAULT_LINKS, DAY_KEYS, DEFAULT_HOURS, defaultBioLinks } from '@/lib/types'
 import BioLinksEditor from './BioLinksEditor'
 import { SERVICES } from '@/config/services'
 import { DEFAULT_AFTERCARE, DEFAULT_PREP, withGuideDefaults } from '@/config/guideDefaults'
@@ -207,7 +207,7 @@ export default function AdminPage() {
           DAY_KEYS.map(d => [d, { ...DEFAULT_HOURS[d], ...((data.hours ?? {})[d] ?? {}) }])
         ) as Record<DayKey, DayHours>,
         resultsLinks: data.resultsLinks ?? [],
-        bioLinks: data.bioLinks ?? DEFAULT_BIO_LINKS,
+        bioLinks: data.bioLinks ?? defaultBioLinks(data.mainFooter?.bookingUrl || prev.mainFooter.bookingUrl),
         targetedPricing: data.targetedPricing ?? {},
       }))
     } else {
@@ -237,7 +237,7 @@ export default function AdminPage() {
           DAY_KEYS.map(d => [d, { ...DEFAULT_HOURS[d], ...((data.hours ?? {})[d] ?? {}) }])
         ) as Record<DayKey, DayHours>,
         resultsLinks: data.resultsLinks ?? [],
-        bioLinks: data.bioLinks ?? DEFAULT_BIO_LINKS,
+        bioLinks: data.bioLinks ?? defaultBioLinks(data.mainFooter?.bookingUrl || prev.mainFooter.bookingUrl),
         targetedPricing: data.targetedPricing ?? {},
       }))
     }
