@@ -1,17 +1,27 @@
 import type { Metadata } from 'next'
-import { Inter, Cormorant_Garamond } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import ExistingPatientBar from '@/components/ExistingPatientBar'
 
-const inter = Inter({ subsets: ['latin'] })
+// The fonts are files in this repo (12-04), not next/font/google: App Hosting's
+// builder fetches Google Fonts at build time and that fetch failed twice on
+// 12-04 ("An error occurred in next/font"), failing the whole rollout. Same
+// fonts, Latin only, as Google serves them: one variable file each (Inter
+// 100–900, Cormorant Garamond 300–700) in app/fonts.
+const inter = localFont({
+  src: './fonts/InterVariable-latin.woff2',
+  weight: '100 900',
+  display: 'swap',
+})
 
-// Self-hosted via next/font (no render-blocking external request). Exposed as a
-// CSS variable so headings can reference it via Tailwind's font-serif / inline styles.
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+// Exposed as a CSS variable so headings can reference it via Tailwind's
+// font-serif / inline styles.
+const cormorant = localFont({
+  src: './fonts/CormorantGaramondVariable-latin.woff2',
+  weight: '300 700',
   display: 'swap',
   variable: '--font-cormorant',
+  adjustFontFallback: 'Times New Roman',
 })
 
 export const metadata: Metadata = {
