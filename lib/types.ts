@@ -42,8 +42,32 @@ export interface ServiceLinks {
   afterCareContent: Record<string, string> // id → After Care markdown
   hours: Record<DayKey, DayHours>  // business hours → openingHoursSpecification schema
   resultsLinks?: FooterLink[]  // "Learn more" links on every shared Before & After page (/results/<id>)
+  /** /links — the Instagram link in bio (12-04), in order. Edited in /admin. */
+  bioLinks?: FooterLink[]
   /** /build-your-journey prices + blurbs (11-07) — config/targetedAreas.ts has the defaults. */
   targetedPricing?: import('@/config/targetedAreas').TargetedPricing
+}
+
+/**
+ * /links before anything is saved (12-04): a starting list for the clinic to
+ * reorder in /admin. sms: and tel: open Messages / the phone dialer.
+ */
+export const DEFAULT_BIO_LINKS: FooterLink[] = [
+  { label: 'Book an appointment', url: '/booking' },
+  { label: 'Book a free video call', url: 'https://www.magnoliaskincenter.com/zoom' },
+  { label: 'Our services', url: '/' },
+  { label: 'AI photo consult', url: '/photo-consult' },
+  { label: 'Text us', url: 'sms:+17473058973' },
+  { label: 'Call us', url: 'tel:+17473058973' },
+]
+
+/**
+ * Only links a visitor can safely tap (12-04): https/http, a page on this site
+ * (/...), sms:, tel:, mailto:. Anything else — javascript: above all — is dropped.
+ */
+export function isSafeBioUrl(url: string): boolean {
+  const u = url.trim()
+  return /^(https?:\/\/|\/(?!\/)|sms:|tel:|mailto:)/i.test(u)
 }
 
 export const DEFAULT_LINKS: ServiceLinks = {

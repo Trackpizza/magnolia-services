@@ -18,6 +18,7 @@ export async function POST(req: NextRequest) {
   // one for up to a minute, which is exactly the page where that matters.
   revalidatePath('/terms')
   revalidatePath('/build-your-journey')
+  revalidatePath('/links')
   for (const slug of getAllSlugs()) {
     revalidatePath(`/services/${slug}`)
     revalidatePath(`/services/${slug}/pre-treatment`)

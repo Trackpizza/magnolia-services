@@ -1,7 +1,8 @@
 'use client'
 import { useState, useEffect } from 'react'
 import type { ServiceLinks, DayKey, DayHours } from '@/lib/types'
-import { DEFAULT_LINKS, DAY_KEYS, DEFAULT_HOURS } from '@/lib/types'
+import { DEFAULT_LINKS, DAY_KEYS, DEFAULT_HOURS, DEFAULT_BIO_LINKS } from '@/lib/types'
+import BioLinksEditor from './BioLinksEditor'
 import { SERVICES } from '@/config/services'
 import { DEFAULT_AFTERCARE, DEFAULT_PREP, withGuideDefaults } from '@/config/guideDefaults'
 import TargetedPricingEditor from '@/components/TargetedPricingEditor'
@@ -206,6 +207,7 @@ export default function AdminPage() {
           DAY_KEYS.map(d => [d, { ...DEFAULT_HOURS[d], ...((data.hours ?? {})[d] ?? {}) }])
         ) as Record<DayKey, DayHours>,
         resultsLinks: data.resultsLinks ?? [],
+        bioLinks: data.bioLinks ?? DEFAULT_BIO_LINKS,
         targetedPricing: data.targetedPricing ?? {},
       }))
     } else {
@@ -235,6 +237,7 @@ export default function AdminPage() {
           DAY_KEYS.map(d => [d, { ...DEFAULT_HOURS[d], ...((data.hours ?? {})[d] ?? {}) }])
         ) as Record<DayKey, DayHours>,
         resultsLinks: data.resultsLinks ?? [],
+        bioLinks: data.bioLinks ?? DEFAULT_BIO_LINKS,
         targetedPricing: data.targetedPricing ?? {},
       }))
     }
@@ -396,6 +399,24 @@ export default function AdminPage() {
       </header>
 
       <div className="max-w-3xl mx-auto px-6 py-10 space-y-10">
+
+        {/* ── Link in bio — /links (12-04) ───────────────────── */}
+        <section className="bg-white rounded-2xl border border-gray-200 p-6">
+          <div className="flex items-center justify-between mb-5">
+            <div>
+              <h2 className="text-lg font-bold text-gray-900">Link in bio</h2>
+              <p className="text-sm text-gray-500 mt-0.5">
+                The buttons on <a href="/links" target="_blank" rel="noopener noreferrer" className="text-brand-600 underline">services.magnoliaskincenter.com/links</a> — the link for your Instagram bio
+              </p>
+            </div>
+            <SaveButton section="bio" onClick={() => save('bio', { bioLinks: (links.bioLinks ?? []).filter(l => l.url.trim()).map(l => ({ label: l.label.trim(), url: l.url.trim() })) })} />
+          </div>
+          <BioLinksEditor
+            links={links.bioLinks ?? []}
+            phone={links.mainFooter.phone}
+            onChange={next => setLinks(l => ({ ...l, bioLinks: next }))}
+          />
+        </section>
 
         {/* ── Main Page Footer ─────────────────────────────────── */}
         <section className="bg-white rounded-2xl border border-gray-200 p-6">

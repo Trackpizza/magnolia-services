@@ -1,12 +1,13 @@
 import { adminDb } from './firebase/admin'
 import type { ServiceLinks, DayKey, DayHours } from './types'
-import { DEFAULT_LINKS, DAY_KEYS, DEFAULT_HOURS } from './types'
+import { DEFAULT_LINKS, DAY_KEYS, DEFAULT_HOURS, DEFAULT_BIO_LINKS, isSafeBioUrl } from './types'
 import { DEFAULT_AFTERCARE, DEFAULT_PREP, withGuideDefaults } from '@/config/guideDefaults'
 
 /** Nothing stored (or unreadable): the defaults, with the code-written guides. */
 const FALLBACK: ServiceLinks = {
   ...DEFAULT_LINKS,
   prepContent: withGuideDefaults({}, DEFAULT_PREP),
+  bioLinks: DEFAULT_BIO_LINKS,
   afterCareContent: withGuideDefaults({}, DEFAULT_AFTERCARE),
 }
 
@@ -44,6 +45,8 @@ export async function getLinks(): Promise<ServiceLinks> {
       afterCareContent: withGuideDefaults(data.afterCareContent, DEFAULT_AFTERCARE),
       hours,
       resultsLinks: cleanLinks(data.resultsLinks),
+      // Never saved yet → the starting list; saved (even empty) → what was saved.
+      bioLinks: data.bioLinks === undefined ? DEFAULT_BIO_LINKS : cleanLinks(data.bioLinks).filter(l => isSafeBioUrl(l.url)),
       targetedPricing: data.targetedPricing,
     }
   } catch {
