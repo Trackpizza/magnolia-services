@@ -9,10 +9,14 @@ const heading = { fontFamily: 'var(--font-cormorant), Georgia, serif' }
  * heading says when something is waiting. A native <details>, so it works
  * without JavaScript and with a keyboard.
  */
-export default function Section({ title, badge, urgent, children, onOpen, defaultOpen }: {
+export default function Section({ title, badge, urgent, warn, note, children, onOpen, defaultOpen }: {
   title: string
   badge?: string
   urgent?: boolean
+  /** Forms are owed (12-12, Eric): orange border + badge (globals.css .portal-warn). */
+  warn?: boolean
+  /** A line under the title, shown open OR closed — what is owed, by name. */
+  note?: string
   children: ReactNode
   /** Called each time it is opened — Real results loads its photos then. */
   onOpen?: () => void
@@ -22,16 +26,19 @@ export default function Section({ title, badge, urgent, children, onOpen, defaul
   return (
     <details
       open={defaultOpen || undefined}
-      className="portal-card group bg-white rounded-2xl border border-gray-100"
+      className={`portal-card group bg-white rounded-2xl border ${warn ? 'portal-warn border-2' : 'border-gray-100'}`}
       onToggle={onOpen ? (e) => { if ((e.currentTarget as HTMLDetailsElement).open) onOpen() } : undefined}
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-6 py-5 sm:px-8 [&::-webkit-details-marker]:hidden">
-        <h2 className="text-lg font-semibold text-plum-900" style={heading}>{title}</h2>
+        <span className="min-w-0">
+          <h2 className="text-lg font-semibold text-plum-900" style={heading}>{title}</h2>
+          {note && <span className="portal-warn-line mt-0.5 block text-sm font-medium">{note}</span>}
+        </span>
         <span className="flex shrink-0 items-center gap-2">
           {badge && (
             <span
               className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                urgent ? 'bg-brand-600 text-white' : 'border border-gray-200 text-gray-600'
+                warn ? 'portal-warn-badge' : urgent ? 'bg-brand-600 text-white' : 'border border-gray-200 text-gray-600'
               }`}
             >
               {badge}

@@ -89,6 +89,15 @@ body {
 .portal-dark .text-green-900 { color: #ffffff; }
 .portal-dark input, .portal-dark select, .portal-dark textarea { background-color: #242524; color: #f2efee; border-color: #474845; }
 
+/* Forms owed (12-12, Eric): the portal's "Before your next visit" card in
+   orange — app/my/Section.tsx `warn`. Light and dark both set here. */
+.portal-warn { border-color: #e8923a; }
+.portal-warn-badge { background-color: #e8923a; color: #ffffff; }
+.portal-warn-line { color: #b45309; }
+.portal-dark .portal-warn { border-color: #e8923a; }
+.portal-dark .portal-warn-badge { background-color: #e8923a; color: #1a1b1a; }
+.portal-dark .portal-warn-line { color: #f0b46a; }
+
 /* Your signed forms (app/my/SignedForms.tsx): print only the open sheet. */
 @media print {
   body.printing > *:not(#print-root) { display: none !important; }

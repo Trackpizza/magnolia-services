@@ -690,6 +690,8 @@ export default function PortalClient({ token, learnMore = [] }: {
     )
   }
 
+  // Every form still to sign, by name, once each (12-12).
+  const formsOwed = Array.from(new Set(view.consents.flatMap((c) => c.names)))
   const toDo =
     view.consents.length + (view.questionnaireNeeded ? 1 : 0) + (view.healthCheck ? 1 : 0) + (view.prepNow ? 1 : 0)
 
@@ -781,7 +783,16 @@ export default function PortalClient({ token, learnMore = [] }: {
           page with a deadline attached to it. Absent entirely when there is
           nothing — an empty "nothing to do" card is noise on every visit. */}
       {toDo > 0 && (
-        <Section title="Before your next visit" badge={`${toDo} to do`} urgent>
+        // Forms owed (12-12, Eric): orange, the forms named under the title,
+        // and open on arrival — it is what they came to the page to do.
+        <Section
+          title="Before your next visit"
+          badge={`${toDo} to do`}
+          urgent
+          warn={formsOwed.length > 0}
+          note={formsOwed.length > 0 ? `We need these forms signed: ${formsOwed.join(' · ')}` : undefined}
+          defaultOpen={formsOwed.length > 0}
+        >
           <p className="text-sm text-gray-600 mb-4">
             {toDo === 1 && view.prepNow
               ? 'A few minutes of reading now saves a rescheduled visit.'
