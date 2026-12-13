@@ -796,7 +796,7 @@ export default function PortalClient({ token, learnMore = [] }: {
           <p className="text-sm text-gray-600 mb-4">
             {toDo === 1 && view.prepNow
               ? 'A few minutes of reading now saves a rescheduled visit.'
-              : 'A couple of minutes on your phone, and there is nothing to fill in when you arrive.'}
+              : 'A couple of minutes now, and there is nothing to fill in when you arrive.'}
           </p>
           <div className="space-y-2">
             {view.questionnaireNeeded && (
